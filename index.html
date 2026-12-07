@@ -387,9 +387,6 @@ $('im').onchange=async e=>{try{if(!canEdit)throw 0;const d=JSON.parse(await e.ta
   const S=['id','date','time','event','venue','city','status','notes','size','music'],I=['id','item','qty','urgency','notes','show_id'],pick=(o,k)=>Object.fromEntries(k.filter(c=>o&&o[c]!==undefined).map(c=>[c,o[c]]));
   await DB.saveAll(sh.map(o=>pick(o,S)));if(iv.length){const {error}=await sb.from('inventory').upsert(iv.map(o=>pick(o,I)));if(error)throw error}
   say('Copia importada');render()}catch(x){say('Archivo no válido o sin permisos')}};
- #nl-badge-frame {
-  display: none !important;
-}
 </script>
 </body>
 </html>
